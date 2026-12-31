@@ -71,7 +71,7 @@
 
   /* ---------- HERO ---------- */
   .hero {
-    position:relative; min-height:100vh;
+    position:relative; isolation:isolate; min-height:100vh;
     display:flex; align-items:center;
     padding-top:80px;
     background:
@@ -80,6 +80,18 @@
       var(--ink);
     overflow:hidden;
   }
+  .hero-background-video {
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; z-index:0; pointer-events:none;
+  }
+  .hero::after {
+    content:''; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(90deg, rgba(17,12,9,.88) 0%, rgba(17,12,9,.68) 48%, rgba(17,12,9,.28) 100%), linear-gradient(0deg, rgba(17,12,9,.38), rgba(17,12,9,.12));
+    pointer-events:none;
+  }
+  .hero .hero-grid { grid-template-columns:1fr; }
+  .hero .hero-grid > div:first-child { max-width:760px; }
+  .hero .hero-visual { display:none; }
   .hero::before {
     content:''; position:absolute; inset:0;
     background-image: radial-gradient(circle, rgba(242,232,216,0.045) 1px, transparent 1px);
@@ -300,6 +312,9 @@
 </header>
 
 <section class="hero">
+  <video class="hero-background-video" autoplay muted loop playsinline preload="auto" aria-label="Vídeo de grãos de café inteiros caindo sobre outros grãos">
+    <source src="mixkit-coffee-beans-falling-on-a-layer-of-more-beans-4982-hd-ready.mp4" type="video/mp4">
+  </video>
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">Torrefação própria · Vila Madalena</div>
