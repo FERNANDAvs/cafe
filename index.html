@@ -258,6 +258,20 @@
   .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.8s ease, transform 0.8s ease; }
   .reveal.in { opacity:1; transform:translateY(0); }
 
+
+  /* ---------- DO GRÃO À XÍCARA ---------- */
+  .coffee-journey { background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .journey-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+  .journey-card { min-width:0; }
+  .journey-card video { width:100%; aspect-ratio:4/5; display:block; object-fit:cover; border:1px solid var(--line); border-radius:4px; background:var(--ink); }
+  .journey-card .journey-number { display:block; margin:18px 0 8px; font:11px 'IBM Plex Mono',monospace; letter-spacing:.14em; color:var(--ember); }
+  .journey-card h3 { font-size:22px; margin-bottom:8px; }
+  .journey-card p { color:var(--cream-dim); font-size:14px; line-height:1.65; }
+  @media (max-width:860px) {
+    .journey-grid { grid-template-columns:1fr; gap:34px; }
+    .journey-card video { aspect-ratio:16/10; }
+  }
+
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 860px){
     .navlinks { display:none; }
@@ -310,6 +324,37 @@
     </div>
   </div>
   <div class="scroll-cue">role para o cardápio</div>
+</section>
+
+
+<section class="coffee-journey" id="jornada">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Do grão à xícara</div>
+      <h2>Uma história em<br><span class="em">três etapas.</span></h2>
+      <p>Da seleção dos grãos ao café pronto para servir: acompanhe o caminho de cada xícara.</p>
+    </div>
+    <div class="journey-grid">
+      <article class="journey-card reveal">
+        <video src="mixkit-coffee-beans-falling-on-a-layer-of-more-beans-4982-hd-ready.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <span class="journey-number">01 — OS GRÃOS</span>
+        <h3>O começo de tudo</h3>
+        <p>Grãos selecionados e torrados para revelar aroma e sabor.</p>
+      </article>
+      <article class="journey-card reveal">
+        <video src="100343-video-720.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <span class="journey-number">02 — A MOAGEM</span>
+        <h3>Preparado na hora</h3>
+        <p>O grão é moído e preparado para a extração.</p>
+      </article>
+      <article class="journey-card reveal">
+        <video src="mixkit-filling-a-white-cup-of-coffee-236-hd-ready.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+        <span class="journey-number">03 — NA XÍCARA</span>
+        <h3>Pronto para apreciar</h3>
+        <p>O café ganha forma e chega à xícara, pronto para ser apreciado.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section class="menu" id="cardapio">
